@@ -1,0 +1,9 @@
+/.bundle
+/log/*
+/tmp/*
+/public/assets
+/config/master.key
+/config/credentials*
+/.env*
+/vendor/bundle
+.DS_Store

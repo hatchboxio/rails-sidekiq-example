@@ -1,0 +1,2 @@
+class DeployCheck < ApplicationRecord
+end

@@ -1,0 +1,32 @@
+<main>
+  <header>
+    <svg aria-hidden="true" viewBox="0 0 40 44" width="36" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M20 2 38 12v20L20 42 2 32V12zM2 12l18 10 18-10M20 22v20M11 7l18 10v9"/>
+    </svg>
+    Parcel
+    <small>Rails 8</small>
+  </header>
+
+  <section>
+    <% if @check %>
+      <span class="label delivered">Latest receipt</span>
+      <h1>Job delivered</h1>
+      <p>Sidekiq picked up a job from Redis and saved this receipt in PostgreSQL.</p>
+      <dl>
+        <dt>Job ID</dt>
+        <dd><code><%= @check.job_id %></code></dd>
+        <dt>Completed at</dt>
+        <dd><%= @check.created_at.utc.strftime("%b %-d, %Y · %H:%M:%S UTC") %></dd>
+      </dl>
+      <p>Compare this ID with the one from your console. A match confirms your job finished.</p>
+    <% else %>
+      <span class="label">First delivery</span>
+      <h1>Ready for a job</h1>
+      <p>Run this in the Rails console. Redis will queue the job for Sidekiq to pick up.</p>
+      <code class="command">DeployCheckJob.perform_later.job_id</code>
+      <p>Copy the returned ID. Refresh this page to see the receipt saved in PostgreSQL.</p>
+    <% end %>
+    <%= link_to "Refresh receipt", root_path, class: "button" %>
+  </section>
+  <footer><a href="https://hatchbox.io/rails-hosting/hetzner#deploy">Hatchbox deployment guide ↗</a></footer>
+</main>
